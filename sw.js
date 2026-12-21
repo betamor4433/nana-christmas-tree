@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nana-christmas-static-v3';
+const CACHE_NAME = 'nana-christmas-static-v4';
 const CORE_ASSETS = [
   './',
   './__gate/gate.css',
