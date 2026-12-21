@@ -38,6 +38,17 @@
     }
 
     sessionStorage.setItem('nana-month-day-unlocked', '1');
-    location.href = './tree.html';
+    const isIPad =
+      /iPad/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const fastMode =
+      !new URLSearchParams(location.search).has('full') && (isIPad || new URLSearchParams(location.search).has('fast'));
+    location.href = fastMode ? './tree.html?lite=1&quick=1' : './tree.html';
   });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
 })();

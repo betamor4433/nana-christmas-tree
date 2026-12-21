@@ -1,6 +1,6 @@
 (function mountCinematicIntro() {
   const params = new URLSearchParams(window.location.search);
-  if (params.has('preview') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (params.has('preview') || params.has('quick') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const PHASE = {
     origin: 'origin',
