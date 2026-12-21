@@ -287,6 +287,68 @@ html[data-photo-focus="true"] .scene-shade {
   animation-delay: calc(var(--i) * -0.23s);
 }
 
+.music-prompt {
+  position: fixed;
+  z-index: 32;
+  top: max(84px, calc(env(safe-area-inset-top) + 68px));
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 11px;
+  border: 1px solid rgba(255, 224, 170, 0.48);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(21, 47, 58, 0.94), rgba(48, 28, 47, 0.94));
+  color: #fff2d9;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 12px 38px rgba(0, 0, 0, 0.34),
+    0 0 28px rgba(255, 181, 112, 0.16);
+  transform: translateX(-50%);
+  animation: music-prompt-breathe 1.8s ease-in-out infinite alternate;
+  backdrop-filter: blur(14px);
+}
+
+.music-prompt[hidden] {
+  display: none;
+}
+
+.music-prompt > span:first-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe0a6, #dc9e67);
+  color: #20333c;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.music-prompt > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.music-prompt b {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.music-prompt small {
+  color: rgba(236, 224, 207, 0.72);
+  font-size: 10px;
+}
+
+.music-prompt:hover,
+.music-prompt:focus-visible {
+  filter: brightness(1.08);
+  outline: 2px solid rgba(255, 225, 166, 0.8);
+  outline-offset: 3px;
+}
+
 @keyframes aurora-breathe {
   from { transform: translate3d(-2%, 0, 0) rotate(-2deg); opacity: 0.72; }
   to { transform: translate3d(2%, 1%, 0) rotate(2deg); opacity: 1; }
@@ -315,6 +377,19 @@ html[data-photo-focus="true"] .scene-shade {
   100% {
     transform: translate(-50%, -50%) scale(0.9);
     filter: brightness(1);
+  }
+}
+
+@keyframes music-prompt-breathe {
+  from {
+    box-shadow:
+      0 12px 38px rgba(0, 0, 0, 0.34),
+      0 0 20px rgba(255, 181, 112, 0.12);
+  }
+  to {
+    box-shadow:
+      0 12px 38px rgba(0, 0, 0, 0.34),
+      0 0 36px rgba(255, 181, 112, 0.3);
   }
 }
 
@@ -350,10 +425,19 @@ html[data-photo-focus="true"] .scene-shade {
     font-size: 8px;
     letter-spacing: 0.24em;
   }
+
+  .music-prompt {
+    top: max(68px, calc(env(safe-area-inset-top) + 54px));
+    padding: 8px 13px 8px 9px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   #romantic-atmosphere::before {
+    animation: none;
+  }
+
+  .music-prompt {
     animation: none;
   }
 }

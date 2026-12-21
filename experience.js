@@ -23,6 +23,16 @@
     reticle.setAttribute('aria-hidden', 'true');
     app.appendChild(reticle);
 
+    const musicPrompt = document.createElement('button');
+    musicPrompt.type = 'button';
+    musicPrompt.className = 'music-prompt';
+    musicPrompt.setAttribute('aria-label', '播放圣诞音乐');
+    musicPrompt.innerHTML =
+      '<span aria-hidden="true">♪</span>' +
+      '<span><b>播放圣诞音乐</b><small>轻点一下即可开启</small></span>';
+    musicPrompt.hidden = true;
+    app.appendChild(musicPrompt);
+
     const guide = document.createElement('div');
     guide.className = 'gesture-guide';
     guide.setAttribute('aria-label', '手势操作提示');
@@ -208,15 +218,41 @@
     const observer = new MutationObserver(() => {
       const guideVisible = Boolean(document.querySelector('.hand-preview'));
       guide.style.display = guideVisible ? 'flex' : 'none';
+      syncMusicPrompt();
     });
     observer.observe(app, { childList: true, subtree: true });
+
+    function syncMusicPrompt() {
+      const audio = app.querySelector('audio');
+      const introVisible = Boolean(document.querySelector('.cinematic-intro, .intro'));
+      const ready = Boolean(app.querySelector('.hero-wish'));
+      const playing = Boolean(audio && !audio.paused && !audio.ended);
+      musicPrompt.hidden = !audio || introVisible || !ready || playing;
+    }
+
+    musicPrompt.addEventListener('click', (event) => {
+      event.preventDefault();
+      const audio = app.querySelector('audio');
+      if (audio && audio.paused) audio.play().catch(() => {});
+      musicPrompt.hidden = true;
+    });
+
+    const musicPromptTimer = setInterval(syncMusicPrompt, 400);
+    syncMusicPrompt();
 
     document.addEventListener('visibilitychange', () => {
       active = !document.hidden;
       if (active) raf = requestAnimationFrame(frame);
       else cancelAnimationFrame(raf);
     });
-    window.addEventListener('pagehide', () => clearInterval(heartWatcher), { once: true });
+    window.addEventListener(
+      'pagehide',
+      () => {
+        clearInterval(heartWatcher);
+        clearInterval(musicPromptTimer);
+      },
+      { once: true },
+    );
 
     if (!reduceMotion) raf = requestAnimationFrame(frame);
     else {
