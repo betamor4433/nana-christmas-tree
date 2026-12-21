@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nana-christmas-static-v1';
+const CACHE_NAME = 'nana-christmas-static-v2';
 const CORE_ASSETS = [
   './',
   './__gate/gate.css',
@@ -24,17 +24,31 @@ const CORE_ASSETS = [
   './gallery/4cacca770ac520b1.webp',
   './gallery/427a2d9c97849ffc.webp',
 ];
+const GESTURE_ASSETS = [
+  './mediapipe/hands/hands.js',
+  './mediapipe/hands/hands.binarypb',
+  './mediapipe/hands/hands_solution_packed_assets_loader.js',
+  './mediapipe/hands/hand_landmark_lite.tflite',
+  './mediapipe/hands/hands_solution_simd_wasm_bin.js',
+  './mediapipe/hands/hands_solution_packed_assets.data',
+  './mediapipe/hands/hands_solution_simd_wasm_bin.wasm',
+];
+
+async function cacheAssetList(cache, assets, fetchCache) {
+  await Promise.allSettled(
+    assets.map(async (asset) => {
+      if (await cache.match(asset)) return;
+      const response = await fetch(new Request(asset, { cache: fetchCache }));
+      if (response.ok) await cache.put(asset, response);
+    }),
+  );
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      await Promise.allSettled(
-        CORE_ASSETS.map(async (asset) => {
-          const response = await fetch(new Request(asset, { cache: 'reload' }));
-          if (response.ok) await cache.put(asset, response);
-        }),
-      );
+      await cacheAssetList(cache, CORE_ASSETS, 'reload');
       await self.skipWaiting();
     })(),
   );
@@ -50,6 +64,16 @@ self.addEventListener('activate', (event) => {
           .map((name) => caches.delete(name)),
       );
       await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_GESTURE') return;
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      await cacheAssetList(cache, GESTURE_ASSETS, 'default');
     })(),
   );
 });
