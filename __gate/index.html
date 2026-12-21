@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#071522" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>一封冬日的小惊喜</title>
+    <link rel="stylesheet" href="/__gate/gate.css" />
+    <script defer src="/__gate/gate.js"></script>
+  </head>
+  <body>
+    <div class="gate-sky" aria-hidden="true">
+      <i class="star star-a"></i>
+      <i class="star star-b"></i>
+      <i class="star star-c"></i>
+      <i class="star star-d"></i>
+      <i class="heart heart-a">♥</i>
+      <i class="heart heart-b">♥</i>
+    </div>
+    <main class="gate-shell">
+      <section class="gate-card" aria-labelledby="gate-title">
+        <div class="gate-mark" aria-hidden="true">✦</div>
+        <p class="gate-kicker">嘘，这是一份只给特别的人准备的小惊喜</p>
+        <h1 id="gate-title">你的生日是哪一天呀？</h1>
+        <p class="gate-story">告诉我生日的月份和日期，我就为你点亮整片星光。</p>
+        <form class="gate-form" novalidate>
+          <div class="gate-date-fields">
+            <div class="gate-date-field">
+              <label for="birthday-month">生日月份</label>
+              <div class="gate-input-wrap">
+                <input
+                  id="birthday-month"
+                  name="birthday-month"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="2"
+                  autocomplete="off"
+                  placeholder="比如 12"
+                  aria-describedby="gate-error"
+                />
+                <span aria-hidden="true">月</span>
+              </div>
+            </div>
+            <div class="gate-date-field">
+              <label for="birthday-day">生日日期</label>
+              <div class="gate-input-wrap">
+                <input
+                  id="birthday-day"
+                  name="birthday-day"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="2"
+                  autocomplete="off"
+                  placeholder="比如 25"
+                  aria-describedby="gate-error"
+                />
+                <span aria-hidden="true">日</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit">点亮圣诞树</button>
+        </form>
+        <p id="gate-error" class="gate-error" role="status" aria-live="polite"></p>
+        <p class="gate-footnote">今晚的极光，只为知道这个日子的人亮起。</p>
+      </section>
+    </main>
+  </body>
+</html>

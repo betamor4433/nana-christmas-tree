@@ -1,0 +1,359 @@
+#romantic-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+#romantic-atmosphere canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#romantic-atmosphere::before,
+#romantic-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+}
+
+#romantic-atmosphere::before {
+  background:
+    radial-gradient(ellipse at 68% 18%, rgba(255, 219, 149, 0.16), transparent 25%),
+    radial-gradient(ellipse at 38% 42%, rgba(83, 244, 203, 0.14), transparent 34%),
+    linear-gradient(116deg, transparent 34%, rgba(136, 255, 214, 0.06) 48%, transparent 61%);
+  filter: blur(4px);
+  animation: aurora-breathe 11s ease-in-out infinite alternate;
+}
+
+#romantic-atmosphere::after {
+  background: radial-gradient(ellipse at 50% 56%, transparent 48%, rgba(4, 11, 22, 0.52) 100%);
+}
+
+.gesture-guide {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  bottom: max(92px, calc(env(safe-area-inset-bottom) + 72px));
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 220, 158, 0.55);
+  border-radius: 999px;
+  background: rgba(8, 25, 35, 0.88);
+  color: #f9e5bd;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  pointer-events: none;
+  animation: guide-in 0.45s ease both;
+}
+
+.gesture-guide span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.gesture-guide b {
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(236, 198, 131, 0.18);
+  color: #ffdda0;
+  font-size: 10px;
+}
+
+.photo-focus-toast {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  top: max(22px, env(safe-area-inset-top));
+  transform: translate(-50%, -12px);
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 221, 159, 0.66);
+  border-radius: 999px;
+  background: rgba(14, 33, 43, 0.92);
+  color: #ffe8b9;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 0 24px rgba(255, 198, 113, 0.22);
+}
+
+.photo-focus-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.focus-reticle {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  top: 51%;
+  width: min(42vw, 410px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) scale(0.94);
+  border: 1px solid rgba(255, 218, 151, 0);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.focus-reticle::before,
+.focus-reticle::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 222, 165, 0.42);
+}
+
+.focus-reticle::after {
+  inset: 22%;
+  border-style: solid;
+  border-color: rgba(123, 240, 202, 0.35);
+  box-shadow: 0 0 34px rgba(119, 244, 201, 0.16);
+}
+
+html[data-photo-focus="true"] .focus-reticle {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  border-color: rgba(255, 218, 151, 0.46);
+}
+
+html[data-photo-focus="true"] .scene-shade {
+  filter: saturate(1.12) brightness(1.04);
+}
+
+.hand-cursor {
+  display: none;
+  width: 44px !important;
+  height: 44px !important;
+  z-index: 12 !important;
+  border: 2px solid #ffe4a5 !important;
+  background: radial-gradient(circle, rgba(255, 247, 219, 0.92) 0 3px, transparent 4px);
+  box-shadow:
+    0 0 0 7px rgba(255, 216, 138, 0.1),
+    0 0 24px rgba(255, 213, 135, 0.72) !important;
+  transition: width 0.16s ease, height 0.16s ease, border-color 0.16s ease;
+}
+
+.hand-cursor::before,
+.hand-cursor::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.hand-cursor::before {
+  width: 1px;
+  height: 56px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hand-cursor::after {
+  width: 56px;
+  height: 1px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hand-cursor[data-pinch="true"] {
+  width: 58px !important;
+  height: 58px !important;
+  border-color: #ff8b9a !important;
+  background: radial-gradient(circle, #fff4e6 0 5px, transparent 6px);
+  box-shadow:
+    0 0 0 11px rgba(255, 111, 130, 0.13),
+    0 0 32px rgba(255, 91, 116, 0.9) !important;
+  animation: nana-pinch-pulse 0.72s ease-out infinite;
+}
+
+.love-reveal {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 139, 169, 0.2), transparent 38%),
+    radial-gradient(ellipse at 50% 63%, rgba(255, 202, 112, 0.14), transparent 33%);
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.love-reveal.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.love-card {
+  position: relative;
+  z-index: 2;
+  max-width: min(88vw, 840px);
+  padding: 26px 42px 30px;
+  text-align: center;
+  border: 1px solid rgba(255, 220, 170, 0.35);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(16, 38, 48, 0.82), rgba(34, 20, 36, 0.78));
+  box-shadow:
+    0 24px 90px rgba(0, 0, 0, 0.46),
+    0 0 60px rgba(255, 158, 174, 0.18),
+    inset 0 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  transform: translateY(16px) scale(0.96);
+  transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.love-reveal.is-visible .love-card {
+  transform: translateY(0) scale(1);
+}
+
+.love-kicker {
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(255, 237, 205, 0.72);
+  font-size: 10px;
+  letter-spacing: 0.35em;
+}
+
+.love-card h2 {
+  margin: 0;
+  color: #fff0d0;
+  font: 500 clamp(48px, 8.2vw, 106px)/0.92 var(--serif, Georgia, serif);
+  letter-spacing: -0.035em;
+  text-shadow:
+    0 0 18px rgba(255, 190, 142, 0.48),
+    0 0 50px rgba(255, 117, 150, 0.34);
+}
+
+.love-card h2 em {
+  color: #ff9fb4;
+  font-weight: 500;
+}
+
+.love-card p {
+  margin: 16px 0 0;
+  color: #f7dfc1;
+  font-size: clamp(12px, 1.5vw, 17px);
+  letter-spacing: 0.13em;
+}
+
+.love-orbit {
+  position: absolute;
+  inset: 0;
+}
+
+.love-orbit i {
+  --angle: calc(var(--i) * 30deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  color: rgba(255, 145, 168, 0.8);
+  font-style: normal;
+  font-size: calc(12px + (var(--i) % 4) * 5px);
+  text-shadow: 0 0 15px rgba(255, 106, 139, 0.8);
+  transform:
+    rotate(var(--angle))
+    translateY(calc(-24vh - (var(--i) % 3) * 4vh))
+    rotate(calc(var(--angle) * -1));
+  opacity: 0;
+}
+
+.love-reveal.is-visible .love-orbit i {
+  animation: love-rise 3.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+
+@keyframes aurora-breathe {
+  from { transform: translate3d(-2%, 0, 0) rotate(-2deg); opacity: 0.72; }
+  to { transform: translate3d(2%, 1%, 0) rotate(2deg); opacity: 1; }
+}
+
+@keyframes guide-in {
+  from { opacity: 0; transform: translate(-50%, 7px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes love-rise {
+  0% { opacity: 0; translate: 0 18px; scale: 0.7; }
+  35% { opacity: 0.95; }
+  100% { opacity: 0; translate: 0 -28px; scale: 1.18; }
+}
+
+@keyframes nana-pinch-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    filter: brightness(1);
+  }
+  62% {
+    transform: translate(-50%, -50%) scale(1.08);
+    filter: brightness(1.18);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.9);
+    filter: brightness(1);
+  }
+}
+
+@media (max-width: 759px) {
+  .gesture-guide {
+    bottom: max(129px, calc(env(safe-area-inset-bottom) + 113px));
+    gap: 5px;
+    padding: 7px 9px;
+    font-size: 9px;
+    max-width: 94vw;
+  }
+
+  .gesture-guide b {
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+  }
+
+  .photo-focus-toast {
+    top: max(58px, calc(env(safe-area-inset-top) + 46px));
+    font-size: 10px;
+  }
+
+  .focus-reticle {
+    width: 66vw;
+  }
+
+  .love-card {
+    padding: 22px 25px 24px;
+  }
+
+  .love-kicker {
+    font-size: 8px;
+    letter-spacing: 0.24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #romantic-atmosphere::before {
+    animation: none;
+  }
+}
